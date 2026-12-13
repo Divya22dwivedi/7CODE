@@ -1,0 +1,27 @@
+# https://7codearena.com/robots.txt
+
+User-agent: *
+Allow: /
+Allow: /7problems
+Allow: /problem/
+Allow: /user/
+Allow: /7course
+Allow: /explore7
+
+# Block Admin and Private Sections
+Disallow: /admin/
+Disallow: /api/
+Disallow: /accounts/password/reset/
+Disallow: /temp/
+
+# Block Auth Callbacks (SEO Junk)
+Disallow: /auth/
+
+# IndexNow Key for Bing/Yandex
+IndexNow: e500c2128f074a4b9954af168867789d
+
+# Sitemap Location
+Sitemap: https://7codearena.com/sitemap.xml
+
+# Host info
+Host: https://7codearena.com

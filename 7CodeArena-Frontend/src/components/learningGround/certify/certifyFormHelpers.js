@@ -1,0 +1,47 @@
+export const MCQ_CATEGORIES = [
+  'DSA', 'Aptitude', 'Reasoning', 'FullStack', 'CyberSecurity', 'Testing',
+  'English', 'DBMS', 'CN', 'OS', 'OOPS', 'SQL', 'Puzzle', 'HLD', 'LLD',
+  'DevOps', 'Cloud', 'AI', 'DataScience',
+];
+
+export const INITIAL_TRACK_FORM = {
+  title: '',
+  slug: '',
+  category: 'Skill',
+  level: 'Basic',
+  iconText: '</>',
+  description: '',
+  skillsText: '',
+  durationMinutes: 45,
+  passingPercentage: 70,
+  cooldownHours: 24,
+  maxTabSwitches: 5,
+  mcqCount: 5,
+  mcqCategories: [],
+  mcqIds: [],
+  dsaCount: 0,
+  problemIds: [],
+  order: 0,
+  isActive: true,
+};
+
+export const mapTrackToForm = (track) => ({
+  title: track?.title || '',
+  slug: track?.slug || '',
+  category: track?.category || 'Skill',
+  level: track?.level || 'Basic',
+  iconText: track?.iconText || '</>',
+  description: track?.description || '',
+  skillsText: (track?.skillsCovered || []).join(', '),
+  durationMinutes: track?.durationMinutes ?? 45,
+  passingPercentage: track?.passingPercentage ?? 70,
+  cooldownHours: track?.cooldownHours ?? 24,
+  maxTabSwitches: track?.maxTabSwitches ?? 5,
+  mcqCount: track?.mcqConfig?.count ?? 5,
+  mcqCategories: track?.mcqConfig?.categories || [],
+  mcqIds: (track?.mcqConfig?.mcqIds || []).map(String),
+  dsaCount: track?.dsaConfig?.count ?? 0,
+  problemIds: (track?.dsaConfig?.problemIds || []).map(String),
+  order: track?.order ?? 0,
+  isActive: track?.isActive !== false,
+});

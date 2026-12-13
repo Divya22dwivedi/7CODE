@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables (MOST IMPORTANT)
+.env
+.env.*
+
+# Logs & Cache
+logs/
+*.log
+npm-debug.log*
+.eslintcache
+
+# Testing / Coverage
+coverage/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.VSCodeCounter/
+
+# Temp / Uploads (agar koi local uploads folder banta ho)
+uploads/

@@ -1,0 +1,1421 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet');
+@import "tailwindcss";
+@plugin "daisyui";
+
+.login-page,
+.login-page * {
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.login-theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #1f2937;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.login-theme-icon:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.login-theme-icon-dark {
+  border-color: rgba(148, 163, 184, 0.45);
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.login-theme-icon-dark:hover {
+  background: #334155;
+}
+
+.login-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 9999px;
+  padding: 0.55rem 0.9rem;
+  background: rgba(255, 255, 255, 0.8);
+  color: #1f2937;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+.login-theme-toggle:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.login-page-dark .login-theme-toggle {
+  border-color: rgba(148, 163, 184, 0.45);
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+}
+
+.login-page-dark .login-theme-toggle:hover {
+  background: #334155;
+}
+
+html[data-theme="dark"] .auth-page {
+  background: linear-gradient(90deg, #111827 0%, #1f2937 50%, #0f172a 100%) !important;
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .auth-page header {
+  background: linear-gradient(90deg, #111827 0%, #1f2937 50%, #0f172a 100%) !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .auth-page .login-notice-bar,
+html[data-theme="dark"] .auth-page .signup-notice-bar {
+  background: #fbeecb !important;
+  border-color: #f1d07c !important;
+  color: #422006 !important;
+}
+
+html[data-theme="dark"] .auth-page .login-card,
+html[data-theme="dark"] .auth-page .card {
+  background: linear-gradient(135deg, #1e293b 0%, #111827 100%) !important;
+  border-color: #475569 !important;
+  color: #f8fafc;
+  box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45) !important;
+}
+
+html[data-theme="dark"] .auth-page input {
+  background: #334155 !important;
+  border-color: #64748b !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .auth-page input::placeholder {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .auth-page select,
+html[data-theme="dark"] .auth-page select option {
+  background: #334155 !important;
+  border-color: #64748b !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .auth-page .text-gray-400,
+html[data-theme="dark"] .auth-page .text-gray-500,
+html[data-theme="dark"] .auth-page .text-gray-600,
+html[data-theme="dark"] .auth-page .text-gray-700,
+html[data-theme="dark"] .auth-page .text-gray-800,
+html[data-theme="dark"] .auth-page .label-text,
+html[data-theme="dark"] .auth-page .card-title,
+html[data-theme="dark"] .auth-page form,
+html[data-theme="dark"] .auth-page form p,
+html[data-theme="dark"] .auth-page form label {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .auth-page .text-gray-400 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .auth-page .text-gray-500 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .auth-page .text-gray-600,
+html[data-theme="dark"] .auth-page .text-gray-700,
+html[data-theme="dark"] .auth-page .text-gray-800 {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .auth-page .auth-link,
+html[data-theme="dark"] .auth-page main a:not(.login-theme-icon) {
+  color: #67e8f9 !important;
+}
+
+html[data-theme="dark"] .auth-page .auth-link:hover,
+html[data-theme="dark"] .auth-page main a:not(.login-theme-icon):hover {
+  color: #a5f3fc !important;
+}
+
+html[data-theme="dark"] .auth-page .btn-ghost {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .auth-page .btn-ghost:hover {
+  background-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme="dark"] .auth-page .divider,
+html[data-theme="dark"] .auth-page .bg-gray-500 {
+  color: #94a3b8 !important;
+  background-color: #64748b !important;
+}
+
+html[data-theme="dark"] .auth-page .bg-gray-300 {
+  background-color: #64748b !important;
+}
+
+/* Remember me / checkbox: keep square, readable tick in both themes */
+.auth-page input[type="checkbox"] {
+  min-height: 0 !important;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  accent-color: #455a64;
+  --chkbg: #455a64;
+  --chkfg: #ffffff;
+  --chkborder-color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  .auth-page input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+html[data-theme="dark"] .auth-page input[type="checkbox"] {
+  background: #334155 !important;
+  border-color: #64748b !important;
+  color: #f8fafc !important;
+  --chkbg: #94a3b8;
+  --chkfg: #0f172a;
+  --chkborder-color: #64748b;
+}
+
+html[data-theme="dark"] .auth-page input[type="checkbox"]:checked {
+  background: #455a64 !important;
+  border-color: #64748b !important;
+  --chkbg: #455a64;
+  --chkfg: #ffffff;
+}
+
+html[data-theme="dark"] .auth-page .text-gray-800,
+html[data-theme="dark"] .auth-page .label-text,
+html[data-theme="dark"] .auth-page .text-sm {
+  color: #e2e8f0 !important;
+}
+
+/* Keep yellow info-box text readable on its light background in dark mode */
+html[data-theme="dark"] .auth-page .text-sm.bg-yellow-100,
+html[data-theme="dark"] .auth-page .bg-yellow-100 {
+  color: #713f12 !important;
+  background-color: #fef9c3 !important;
+  border-color: #facc15 !important;
+}
+
+html[data-theme="dark"] .auth-page main a {
+  color: #67e8f9 !important;
+}
+
+/* Cloudflare Turnstile: always visible in light and dark modes */
+.auth-page .turnstile-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  max-width: 100%;
+  min-height: 65px;
+  overflow: visible;
+  color-scheme: light !important;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.auth-page .turnstile-container > div:not(.animate-shimmer),
+.auth-page .turnstile-container iframe {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 65px;
+  color-scheme: light !important;
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"] .auth-page .turnstile-container {
+  border-color: #64748b;
+  box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.45);
+}
+
+html[data-theme="dark"] .auth-page .turnstile-container > div:not(.animate-shimmer),
+html[data-theme="dark"] .auth-page .turnstile-container iframe {
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"] .login-footer {
+  background: linear-gradient(180deg, #05070f 0%, #0a1122 55%, #060a15 100%) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .login-footer a,
+html[data-theme="dark"] .login-footer .text-slate-500,
+html[data-theme="dark"] .login-footer .text-slate-600,
+html[data-theme="dark"] .login-footer .text-slate-700,
+html[data-theme="dark"] .login-footer .text-slate-800,
+html[data-theme="dark"] .login-footer h1,
+html[data-theme="dark"] .login-footer h2,
+html[data-theme="dark"] .login-footer strong,
+html[data-theme="dark"] .login-footer p {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .login-footer a:hover {
+  color: #67e8f9 !important;
+}
+
+html[data-theme="dark"] .login-footer .border-gray-200 {
+  border-color: #334155 !important;
+}
+
+.login-footer .footer-brand-text {
+  color: #0f172a;
+}
+
+.login-footer .footer-column-title {
+  color: #1e293b;
+}
+
+html[data-theme="dark"] .login-footer .footer-brand-text,
+html[data-theme="dark"] .login-footer .footer-column-title {
+  color: #f8fafc;
+}
+
+.login-footer .footer-badge {
+  background: #e0f2fe;
+  color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+html[data-theme="dark"] .login-footer .footer-badge {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
+}
+
+.login-footer .footer-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+html[data-theme="dark"] .login-footer .footer-card {
+  background: rgba(13, 20, 38, 0.85);
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  box-shadow:
+    0 0 18px rgba(37, 99, 235, 0.22),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .login-footer .footer-channel-icon {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .login-footer .footer-logo {
+  filter: drop-shadow(0 0 16px rgba(59, 130, 246, 0.55));
+}
+
+.login-footer .footer-arena {
+  color: #00b8a3;
+}
+
+.login-footer .footer-accent-bar {
+  background: #00b8a3;
+  box-shadow: 0 6px 14px rgba(0, 184, 163, 0.35);
+}
+
+html[data-theme="dark"] .login-footer .footer-accent-bar {
+  background: #00b8a3 !important;
+  box-shadow: 0 0 10px rgba(0, 184, 163, 0.9);
+}
+
+html[data-theme="dark"] .login-footer .border-slate-200,
+html[data-theme="dark"] .login-footer .lg\:border-slate-200 {
+  border-color: rgba(100, 116, 139, 0.35) !important;
+}
+
+html[data-theme="dark"] .login-footer .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .login-footer .footer-card.border-slate-200 {
+  border-color: rgba(59, 130, 246, 0.4) !important;
+}
+
+/* ── FOOTER — decorative layers (light/dark replicas) ── */
+.footer-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.footer-globe {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+  animation: footer-globe-rotate 60s linear infinite;
+}
+
+.footer-glow-dark,
+.footer-waves-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .login-footer .footer-glow-light,
+html[data-theme="dark"] .login-footer .footer-waves-light {
+  display: none;
+}
+
+html[data-theme="dark"] .login-footer .footer-glow-dark,
+html[data-theme="dark"] .login-footer .footer-waves-dark {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .footer-globe-light {
+    display: block;
+  }
+
+  html[data-theme="dark"] .login-footer .footer-globe-light {
+    display: none;
+  }
+
+  html[data-theme="dark"] .login-footer .footer-globe-dark {
+    display: block;
+  }
+}
+
+/* Mobile globe visibility */
+@media (max-width: 1023px) {
+  .footer-globe-light {
+    display: block;
+    opacity: 0.6;
+  }
+
+  html[data-theme="dark"] .login-footer .footer-globe-light {
+    display: none;
+  }
+
+  html[data-theme="dark"] .login-footer .footer-globe-dark {
+    display: block;
+    opacity: 0.6;
+  }
+}
+
+/* Footer globe rotation */
+@keyframes footer-globe-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.footer-glow-light {
+  background:
+    radial-gradient(760px 380px at 2% 0%, rgba(59, 130, 246, 0.16), transparent 62%),
+    radial-gradient(720px 460px at 98% 12%, rgba(147, 197, 253, 0.4), transparent 65%),
+    radial-gradient(640px 380px at 92% 100%, rgba(249, 115, 22, 0.16), transparent 60%),
+    radial-gradient(560px 320px at 8% 100%, rgba(59, 130, 246, 0.12), transparent 60%);
+}
+
+.footer-glow-dark {
+  background:
+    radial-gradient(900px 460px at -4% -8%, rgba(37, 99, 235, 0.5), transparent 58%),
+    radial-gradient(820px 520px at 104% 16%, rgba(29, 78, 216, 0.45), transparent 62%),
+    radial-gradient(700px 460px at 96% 104%, rgba(249, 115, 22, 0.22), transparent 60%),
+    radial-gradient(760px 360px at 4% 108%, rgba(37, 99, 235, 0.5), transparent 60%);
+}
+
+html[data-theme="light"] .auth-page input::placeholder,
+html[data-theme="light"] .auth-page select {
+  color: #475569;
+}
+
+
+button:disabled {
+  cursor: not-allowed !important;
+}
+
+.font-josefin-title {
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+.font-montserrat {
+  font-family: "Montserrat", sans-serif;
+}
+
+.font-noto {
+  font-family: "Noto Sans", sans-serif;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .auth-page main {
+    align-items: flex-start;
+    padding: 1rem 0.75rem 1.5rem;
+  }
+
+  .auth-page .card {
+    max-width: 100%;
+    border-radius: 1rem;
+  }
+
+  .auth-page .card-body {
+    padding: 1.25rem 1rem;
+  }
+
+  .auth-page .card-title {
+    font-size: 1.5rem;
+  }
+
+  .auth-page input,
+  .auth-page button {
+    min-height: 2.75rem;
+  }
+
+  .auth-page input[type="checkbox"] {
+    min-height: 0 !important;
+  }
+
+  .auth-page label.label {
+    min-height: 2.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .auth-page .turnstile-container {
+    width: 100%;
+    max-width: 300px;
+    overflow: hidden;
+  }
+
+  .auth-page .login-footer {
+    font-size: 0.875rem;
+  }
+
+  .auth-page .login-footer > div {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+
+/* OUTER → idle motion */
+.rocket-idle {
+  display: inline-block;
+  animation: rocket-idle 3s ease-in-out infinite;
+}
+
+/* INNER → hover zoom */
+.rocket-core {
+  display: inline-block;
+  font-size: 2.5rem;
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+/* Hover → zoom IN */
+.rocket-box:hover .rocket-core {
+  transform: scale(1.15);
+}
+
+/* Click press */
+.rocket-box:active .rocket-core {
+  transform: scale(0.95);
+}
+
+/* Idle animation ONLY moves position/rotation */
+@keyframes rocket-idle {
+  0%   { transform: translateY(0) rotate(0deg); }
+  50%  { transform: translateY(-4px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .rocket-idle {
+    animation: none;
+  }
+}
+
+
+.universe-text{
+  font-weight: 800;
+
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.9) 1px, transparent 2px),
+    radial-gradient(circle at 70% 40%, rgba(255,255,255,0.8) 1px, transparent 2px),
+    radial-gradient(circle at 40% 70%, rgba(255,255,255,0.8) 1px, transparent 2px),
+    url("/galaxylogo.webp");
+
+  background-size:
+    120px 120px,
+    150px 150px,
+    180px 180px,
+    cover;
+
+  background-position: 0 0, 40px 60px, 90px 30px, center;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+
+  animation: starsMove 20s linear infinite,
+             starsTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes starsMove{
+  from { background-position: 0 0, 40px 60px, 90px 30px, 0% 50%; }
+  to { background-position: 200px 200px, 240px 260px, 290px 230px, 100% 50%; }
+}
+
+@keyframes starsTwinkle{
+  0%{ filter: brightness(0.9); }
+  100%{ filter: brightness(1.3); }
+}
+
+
+.star-effect {
+  display: inline-block;
+  animation: starGlow 2s ease-in-out infinite;
+}
+
+/* glow + shine */
+@keyframes starGlow {
+  0% {
+        transform: scale(1) rotateY(-45deg);
+
+    text-shadow: 0 0 4px #facc15, 0 0 8px #facc15;
+    filter: brightness(1);
+  }
+
+  50% {
+        transform: scale(1.2) rotateY(45deg);
+
+    text-shadow: 0 0 10px #facc15, 0 0 20px #fde047, 0 0 30px #fbbf24;
+    filter: brightness(1.25);
+  }
+
+  100% {
+        transform: scale(1) rotateY(-45deg);
+
+    text-shadow: 0 0 4px #facc15, 0 0 8px #facc15;
+    filter: brightness(1);
+  }
+}
+
+
+.achievement-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+/* Scrollbar width */
+.achievement-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Track (background) */
+.achievement-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Scroll thumb */
+.achievement-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(#666, #333);
+  border-radius: 10px;
+}
+
+/* Hover effect */
+.achievement-scroll:hover::-webkit-scrollbar-thumb {
+  background: #777;
+}
+
+/* ⭐ BLINK ANIMATION */
+@keyframes starBlink {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.star-blink {
+  animation: starBlink 0.2s ease-in-out;
+}
+
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-bubble {
+  position: absolute;
+  bottom: -120px;
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(255,255,255,0.3), 0 0 30px rgba(255,255,255,0.2);
+  animation-name: bubbles;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+}
+
+@keyframes bubbles {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.2;
+  }
+  20% {
+    transform: translateY(-20vh) translateX(15px) scale(1.1);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-40vh) translateX(-10px) scale(1.2);
+    opacity: 0.6;
+  }
+  60% {
+    transform: translateY(-60vh) translateX(10px) scale(1.1);
+    opacity: 0.5;
+  }
+  80% {
+    transform: translateY(-80vh) translateX(-5px) scale(1.05);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(0) scale(1);
+    opacity: 0;
+  }
+}
+
+.win-bubble {
+  position: absolute;
+  border-radius: 50%;
+
+  /* Base: fully transparent glass */
+  background:
+    radial-gradient(circle at 30% 30%,
+      rgba(255,255,255,0.9) 0%,
+      rgba(255,255,255,0.35) 15%,
+      rgba(255,255,255,0.12) 30%,
+      rgba(255,255,255,0.04) 45%,
+      rgba(255,255,255,0.01) 60%,
+      rgba(255,255,255,0) 75%
+    );
+
+  /* 🔑 INNER shadow + depth (this is what you're missing) */
+  box-shadow:
+    inset 8px 8px 25px rgba(255,255,255,0.6),   /* top-left light */
+    inset -20px -20px 40px rgba(0,0,0,0.25),   /* bottom-right shadow */
+    inset 0 0 30px rgba(255,255,255,0.15);     /* soft inner glow */
+
+  border: 1px solid rgba(255,255,255,0.25);
+  will-change: transform;
+}
+
+.win-bubble::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 18%;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+
+  background: radial-gradient(circle,
+    rgba(255,255,255,0.95) 0%,
+    rgba(255,255,255,0.5) 40%,
+    rgba(255,255,255,0.1) 65%,
+    transparent 80%
+  );
+
+  filter: blur(1px);
+}
+
+.win-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: 12%;
+  right: 18%;
+  width: 35%;
+  height: 20%;
+  border-radius: 50%;
+
+  background: radial-gradient(ellipse,
+    rgba(255,255,255,0.25),
+    transparent 70%
+  );
+
+  filter: blur(2px);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, #e0f7fa 0%, #ffffff 50%, #fce4ec 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes scroll-left {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); } /* We only move 50% because the content is duplicated */
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: scroll-left 40s linear infinite;
+}
+
+/* =========================================================
+   BATTLE ARENA ADS
+   ========================================================= */
+
+/* Large desktop */
+@media (min-width: 1450px) {
+  .battle-arena-layout {
+    grid-template-columns: 180px 980px 180px;
+  }
+}
+
+/* Normal laptop / smaller desktop */
+@media (max-width: 1449px) {
+  .battle-arena-layout {
+    grid-template-columns: 160px 980px 160px;
+    column-gap: 14px;
+  }
+
+  .battle-arena-ad {
+    width: 160px;
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 1250px) {
+  .battle-arena-ad {
+    display: none;
+  }
+
+  .battle-arena-layout {
+    grid-template-columns: 980px;
+  }
+}
+
+/* Mobile/tablet */
+@media (max-width: 1000px) {
+  .battle-arena-game {
+    width: 100vw !important;
+    height: auto !important;
+    min-height: 600px;
+    border-radius: 0 !important;
+  }
+}
+.login-footer .footer-brand-text { color: #0f172a; }
+.login-footer .footer-column-title { color: #1e293b; }
+html[data-theme="dark"] .login-footer .footer-brand-text,
+html[data-theme="dark"] .login-footer .footer-column-title { color: #f8fafc; }
+
+/* =========================================================
+   LANDING HERO — dark mode
+   ========================================================= */
+/* [ScrollCanvas] Frames provide the hero background now — uncomment to restore the old dark gradient
+html[data-theme="dark"] .hero-section {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 55%, #111827 100%) !important;
+}
+*/
+
+html[data-theme="dark"] .hero-shadow-text {
+  color: rgba(248, 250, 252, 0.09) !important;
+}
+
+html[data-theme="dark"] .hero-card {
+  background: linear-gradient(to right, #1e293b 0%, #0f172a 50%, #1e293b 100%) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-theme="dark"] .hero-heading,
+html[data-theme="dark"] .hero-text {
+  color: #f8fafc !important;
+}
+
+/* =========================================================
+   LANDING — Explore / Battle / Developer, dark mode
+   Light classes in JSX are the default (light UI); these
+   rules restore the exact previous dark appearance.
+   ========================================================= */
+/* [ScrollCanvas] Frames provide the explore background now — uncomment to restore
+html[data-theme="dark"] .explore-section {
+  background: #1a1a1a !important;
+}
+*/
+
+html[data-theme="dark"] .explore-shadow-text {
+  color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .explore-heading {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .explore-text {
+  color: #9ca3af !important;
+}
+
+html[data-theme="dark"] .explore-brand-text {
+  color: #e5e7eb !important;
+}
+
+/* [ScrollCanvas] Frames provide the battle background now — uncomment to restore
+html[data-theme="dark"] .battle-section {
+  background: #1a1a1a !important;
+}
+*/
+
+html[data-theme="dark"] .battle-shadow-text {
+  color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .battle-heading,
+html[data-theme="dark"] .battle-accent-text,
+html[data-theme="dark"] .battle-stat {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .battle-text {
+  color: #d1d5db !important;
+}
+
+html[data-theme="dark"] .battle-frame {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9) !important;
+}
+
+html[data-theme="dark"] .developer-section {
+  /* [ScrollCanvas] Frames provide the developer background now — uncomment to restore
+  background: #121212 !important;
+  */
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-theme="dark"] .developer-shadow-text {
+  color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .developer-card {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .developer-card:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme="dark"] .developer-tagline {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .frames-shell {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .frames-fallback {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* =========================================================
+   UNIVERSE TEXT — dark mode override
+   The default uses white gradient which is invisible on dark bg
+   ========================================================= */
+html[data-theme="dark"] .universe-text {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(20, 184, 166, 0.9) 1px, transparent 2px),
+    radial-gradient(circle at 70% 40%, rgba(52, 169, 157, 0.8) 1px, transparent 2px),
+    radial-gradient(circle at 40% 70%, rgba(0, 150, 136, 0.8) 1px, transparent 2px),
+    linear-gradient(135deg, #14b8a6 0%, #0d9488 50%, #14b8a6 100%);
+  background-size:
+    120px 120px,
+    150px 150px,
+    180px 180px,
+    cover;
+  background-position: 0 0, 40px 60px, 90px 30px, center;
+}
+
+/* =========================================================
+   LANDING — MISSION / FOUNDER INSIGHTS / INDIA FLAG
+   dark mode
+   ========================================================= */
+
+/* Page root — stops white seams between the dark sections */
+html[data-theme="dark"] .landing-root {
+  background: #0b1220 !important;
+}
+
+/* ---------------- MISSION ---------------- */
+
+html[data-theme="dark"] .mission-section {
+  background: linear-gradient(180deg, #0b1220 0%, #111a2b 55%, #0b1220 100%) !important;
+}
+
+html[data-theme="dark"] .mission-section .text-gray-200 {
+  color: rgba(248, 250, 252, 0.07) !important;
+}
+
+html[data-theme="dark"] .mission-heading {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .mission-section .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .mission-section .text-red-500 {
+  color: #f87171 !important;
+}
+
+/* ---------------- FOUNDER INSIGHTS ---------------- */
+
+html[data-theme="dark"] .recommend-section {
+  background: #0b1220 !important;
+}
+
+html[data-theme="dark"] .recommend-section .bg-white {
+  background-color: #111c30 !important;
+}
+
+html[data-theme="dark"] .recommend-section .bg-gray-50 {
+  background-color: #0f172a !important;
+}
+
+html[data-theme="dark"] .recommend-section .bg-gray-100,
+html[data-theme="dark"] .recommend-section .bg-gray-200 {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .recommend-section .bg-white\/45 {
+  background-color: rgba(8, 14, 26, 0.72) !important;
+}
+
+html[data-theme="dark"] .recommend-section .bg-teal-50,
+html[data-theme="dark"] .recommend-section .bg-orange-50,
+html[data-theme="dark"] .recommend-section .bg-blue-50,
+html[data-theme="dark"] .recommend-section .bg-purple-50 {
+  background-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-theme="dark"] .founder-panel {
+  background: linear-gradient(135deg, #0f172a 0%, #111c30 55%, rgba(0, 184, 163, 0.12) 100%) !important;
+}
+
+html[data-theme="dark"] .recommend-section .text-gray-900,
+html[data-theme="dark"] .recommend-section .text-gray-800 {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .recommend-section .text-gray-700,
+html[data-theme="dark"] .recommend-section .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .recommend-section .text-gray-500,
+html[data-theme="dark"] .recommend-section .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .recommend-section .text-\[\#008f80\] {
+  color: #5eead4 !important;
+}
+
+html[data-theme="dark"] .recommend-section .border-gray-100,
+html[data-theme="dark"] .recommend-section .border-gray-200,
+html[data-theme="dark"] .recommend-section .border-white {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .recommend-section .shadow-sm,
+html[data-theme="dark"] .recommend-section .shadow-md,
+html[data-theme="dark"] .recommend-section .shadow-lg {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ---------------- INDIA FLAG / STATE ANALYTICS ---------------- */
+
+html[data-theme="dark"] .india-section {
+  background: #0b1220 !important;
+}
+
+html[data-theme="dark"] .india-section .text-gray-100 {
+  color: rgba(248, 250, 252, 0.06) !important;
+}
+
+html[data-theme="dark"] .india-info-card {
+  background: linear-gradient(135deg, #0f172a 0%, #111c30 55%, rgba(0, 184, 163, 0.12) 100%) !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .india-section .bg-slate-50\/50 {
+  background-color: rgba(15, 23, 42, 0.75) !important;
+}
+
+html[data-theme="dark"] .india-section .bg-white\/95 {
+  background-color: rgba(17, 28, 48, 0.95) !important;
+}
+
+html[data-theme="dark"] .india-section .bg-white\/45 {
+  background-color: rgba(8, 14, 26, 0.72) !important;
+}
+
+html[data-theme="dark"] .india-section .text-gray-900,
+html[data-theme="dark"] .india-section .text-gray-800 {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .india-section .text-gray-500,
+html[data-theme="dark"] .india-section .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .india-section .border-gray-100\/80,
+html[data-theme="dark"] .india-section .border-gray-100 {
+  border-color: #334155 !important;
+}
+
+/* Map panel — the library paints its own container, so both the
+   panel and every layer under the SVG are forced transparent
+   so no white block shows through the map in dark mode. */
+
+html[data-theme="dark"] .india-map-panel,
+html[data-theme="dark"] .india-map-panel .india-map-container,
+html[data-theme="dark"] .india-map-panel .india-map-container > div,
+html[data-theme="dark"] .india-map-panel .india-map-container svg {
+  background: transparent !important;
+}
+
+html[data-theme="dark"] .india-section .india-map-panel {
+  background: rgba(15, 23, 42, 0.75) !important;
+}
+
+/* "Coming Soon" veil over the left card */
+
+html[data-theme="dark"] .india-coming-soon-overlay {
+  background: rgba(8, 14, 26, 0.72) !important;
+  border-color: #334155 !important;
+}
+
+@media (max-width: 1023px) {
+  .landing-root {
+    overflow-x: clip;
+  }
+
+  .landing-root header > div:first-child {
+    min-height: 60px;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .landing-root header nav[data-testid="main-nav"] {
+    display: none;
+  }
+
+  .landing-root header > div:first-child > div.absolute {
+    display: none;
+  }
+
+  .landing-root header > div:first-child > div.md\:hidden {
+    display: flex;
+  }
+
+  .landing-root header > div + div {
+    display: block;
+  }
+
+  .landing-root header nav[data-testid="mobile-nav"] {
+    display: flex;
+  }
+
+  .landing-root .hero-section {
+    min-height: 0 !important;
+    padding: 4rem 1rem;
+  }
+
+  .landing-root .hero-card {
+    width: calc(100% - 1rem);
+    margin-top: 0;
+    padding: 1.5rem 1rem;
+    border-radius: 1.5rem;
+    transform: rotate(0);
+  }
+
+  .landing-root .hero-heading {
+    padding: 0;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .landing-root .hero-text {
+    max-width: 36rem;
+    padding: 0 0.25rem;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .landing-root .hero-shadow-text {
+    top: -2rem;
+    font-size: clamp(4rem, 18vw, 9rem);
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .landing-root #explore {
+    padding: 4rem 1rem;
+  }
+
+  .landing-root #explore > div {
+    max-width: 100%;
+  }
+
+  .landing-root .tk-container {
+    height: clamp(14rem, 66vw, 27rem);
+    overflow: visible;
+  }
+
+  .landing-root #battleArena {
+    padding: 3rem 0;
+  }
+
+  .landing-root #battleArena > div {
+    gap: 2rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .landing-root #battleArena > div > div:first-child {
+    align-items: center;
+    text-align: center;
+  }
+
+  .landing-root #battleArena h2 {
+    font-size: clamp(2rem, 6vw, 3.75rem);
+  }
+
+  .landing-root #battleArena p {
+    margin-bottom: 2rem;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+  }
+
+  .landing-root #battleArena > div > div:first-child > div:last-child {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .landing-root #battleArena > div > div:last-child > div {
+    height: clamp(18rem, 65vw, 34rem);
+    border-width: 3px;
+    border-radius: 1.5rem;
+  }
+
+  .landing-root #developer {
+    padding: 4rem 0;
+  }
+
+  .landing-root #developer [data-testid="cta-section"] {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .landing-root #developer [data-testid="cta-section"] > div {
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    border-radius: 1.5rem;
+  }
+
+  .landing-root #mission {
+    min-height: 0;
+    padding: 4rem 1rem;
+  }
+
+  .landing-root #mission > div.relative {
+    max-width: 48rem;
+  }
+
+  .landing-root .recommend-section {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .landing-root .recommend-section > div {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .landing-root .recommend-section .grid.md\:grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-root .recommend-section .founder-panel {
+    padding: 1.25rem;
+  }
+
+  .landing-root .india-section {
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .landing-root .india-section > div:first-of-type {
+    min-width: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .landing-root .india-coming-soon-overlay {
+    display: none;
+  }
+
+  .landing-root .india-map-panel {
+    min-height: 0;
+    margin-left: 0;
+    padding: 1rem 0.5rem;
+  }
+
+  .landing-root .india-map-panel > div:first-child {
+    position: relative;
+    inset: auto;
+    width: min(100%, 14rem);
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto 0.5rem;
+  }
+
+  .landing-root .india-map-wrapper {
+    width: 100%;
+    transform: none;
+  }
+
+  .landing-root .india-map-wrapper > div {
+    width: 100%;
+    max-width: 24rem;
+    scale: 1;
+    transform: none;
+  }
+
+  .landing-root .india-map-wrapper svg {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .landing-root header [data-testid="logo-container"] img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .landing-root header [data-testid="logo-container"] > span {
+    font-size: 0.95rem;
+  }
+
+  .landing-root .hero-section {
+    padding: 3rem 0.75rem;
+  }
+
+  .landing-root .hero-card {
+    width: 100%;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .landing-root #explore {
+    padding: 3rem 0.75rem;
+  }
+
+  .landing-root #explore h2 {
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+
+  .landing-root #explore .tk-container {
+    position: relative;
+    top: clamp(5rem, 5vw, 1.5rem);
+    margin-bottom: clamp(1rem, 5vw, 1.5rem);
+  }
+
+  .landing-root #battleArena > div > div:first-child {
+    padding: 0 0.25rem;
+  }
+
+  .landing-root #battleArena > div > div:last-child > div {
+    height: clamp(16rem, 78vw, 24rem);
+  }
+
+  .landing-root #developer [data-testid="cta-section"] > div {
+    padding: 1.25rem 1rem;
+  }
+
+  .landing-root #developer [data-testid="cta-section"] h3 {
+    font-size: 1.5rem;
+  }
+
+  .landing-root #mission h2 {
+    font-size: clamp(1.5rem, 7.5vw, 2rem);
+  }
+
+  .landing-root .recommend-section [role="tablist"] {
+    gap: 0.75rem;
+  }
+
+  .landing-root .india-section h2 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .landing-root .india-map-panel {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .landing-root .india-map-wrapper > div {
+    max-width: 100%;
+    scale: 1;
+    transform: none;
+  }
+}
